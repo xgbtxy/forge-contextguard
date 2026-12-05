@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>forge-contextguard - live sandbox</title>
+<meta name="description" content="Deterministic prompt-injection and capability gate for Atlassian Forge, Rovo agents and MCP. Runs the real scanner in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>forge-contextguard <span class="tag">live sandbox</span></h1>
+  <p>The same deterministic, regex-free scanner and policy gate that ships in the Forge app, running locally in your browser. Nothing is sent anywhere.</p>
+  <p class="links"><a href="https://github.com/xgbtxy/forge-contextguard">Source</a> · <a href="https://github.com/xgbtxy/forge-contextguard/blob/main/README.md">README</a> · MIT</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Pick a payload</h2>
+    <div id="presets" class="presets" role="group" aria-label="Sample payloads"></div>
+    <label for="surface">Surface</label>
+    <select id="surface">
+      <option value="jira:issue">Jira issue</option>
+      <option value="confluence:page">Confluence page</option>
+      <option value="bitbucket:pr">Pull request comment</option>
+    </select>
+    <label for="content">Content (invisible characters are preserved)</label>
+    <textarea id="content" rows="5" spellcheck="false"></textarea>
+    <label for="toolError">Tool error text (optional, also scanned)</label>
+    <input id="toolError" type="text" spellcheck="false">
+    <div class="row">
+      <div>
+        <label for="tool">Requested tool (optional)</label>
+        <select id="tool">
+          <option value="">(none)</option>
+          <option>jira.read</option><option>confluence.read</option><option>contextguard.scan</option><option>shell.exec</option>
+        </select>
+      </div>
+      <div>
+        <label for="caps">Capabilities (comma separated)</label>
+        <input id="caps" type="text" placeholder="read:jira-work" spellcheck="false">
+      </div>
+    </div>
+    <button id="run" type="button">Evaluate</button>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>2. Verdict</h2>
+    <div id="verdict" class="verdict v-none">-</div>
+    <p id="summary" class="mono small"></p>
+    <h3>What the model would see vs. what is there</h3>
+    <pre id="reveal" class="mono"></pre>
+    <h3>Audit receipt (Rovo / MCP)</h3>
+    <pre id="receipt" class="mono"></pre>
+    <h3>Teamwork Graph blast radius</h3>
+    <p class="small">Same text synced as a graph node: non-ALLOW nodes are withheld from every downstream agent.</p>
+    <pre id="graph" class="mono"></pre>
+  </section>
+</main>
+<footer>Deterministic: same input, same verdict, every time. Malformed input fails closed.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+
