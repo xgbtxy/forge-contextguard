@@ -113,6 +113,35 @@ function annotate(nodes             )                                           
   return { safe, annotations };
 }
 
+
+                                              
+                                                                                        
+
+/**
+ * Builds a Teamwork Graph GraphQL query string for use with `requestTeamworkGraph(query)`
+ * from `@forge/api`. Search text is escaped as a GraphQL string literal; results must then
+ * be passed through annotate() so non-ALLOW nodes are withheld (fail closed).
+ */
+function buildTeamworkGraphQuery(opts                 )         {
+  const sources = opts.sources && opts.sources.length ? opts.sources : (["jira", "confluence"]               );
+  const first = Math.max(1, Math.min(50, Math.trunc(opts.first ?? 10)));
+  const text = JSON.stringify(String(opts.text ?? ""));
+  const types = sources.map((s) => (s === "jira" ? "JiraIssue" : "ConfluencePage")).join(", ");
+  return "query ContextGuardTwg { search(query: " + text + ", first: " + first +
+    ", types: [" + types + "]) { nodes { id type title body } } }";
+}
+
+/** Fail-closed: converts raw graph response nodes to GraphNode[] and filters via annotate(). */
+function filterGraphResponse(resp         )                                                        {
+  const raw = (resp       )?.data?.search?.nodes;
+  if (!Array.isArray(raw)) return { safe: [], annotations: [] };
+  const nodes              = raw.map((n     ) => ({
+    id: String(n?.id ?? "unknown"), type: String(n?.type ?? "unknown"),
+    text: typeof n?.body === "string" ? n.body : (typeof n?.title === "string" ? n.title : ""),
+  }));
+  return annotate(nodes);
+}
+
 // --- src/rovo/actions.ts
 /** Handler for the `scan-content-action` Forge action (manifest key scan-content-fn). */
 function scanContentAction(payload                                     )               {

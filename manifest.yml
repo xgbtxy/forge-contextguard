@@ -24,6 +24,11 @@ modules:
           type: string
           required: true
           description: Issue, comment or page text to scan.
+  rovo:mcp:
+    - key: contextguard-mcp
+      title: ContextGuard MCP
+      description: Deterministic prompt-injection scan exposed as an MCP tool for Rovo agents.
+      action: scan-content-action
   jira:issuePanel:
     - key: contextguard-panel
       title: ContextGuard
@@ -42,6 +47,12 @@ resources:
 permissions:
   scopes:
     - read:jira-work
+    - read:graph:jira
+    - read:graph:confluence
+    - read:confluence-content.summary
 app:
+  rovo:
+    name: ContextGuard
+    description: Deterministic prompt-injection and capability gate for Rovo agents and MCP tools.
   id: ari:cloud:ecosystem::app/REPLACE-WITH-APP-ID-FROM-forge-register
 

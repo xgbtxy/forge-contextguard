@@ -19,3 +19,31 @@ export function annotate(nodes: GraphNode[]): { safe: GraphNode[]; annotations: 
   return { safe, annotations };
 }
 
+
+export type TwgSource = "jira" | "confluence";
+export interface TwgQueryOptions { sources?: TwgSource[]; text: string; first?: number }
+
+/**
+ * Builds a Teamwork Graph GraphQL query string for use with `requestTeamworkGraph(query)`
+ * from `@forge/api`. Search text is escaped as a GraphQL string literal; results must then
+ * be passed through annotate() so non-ALLOW nodes are withheld (fail closed).
+ */
+export function buildTeamworkGraphQuery(opts: TwgQueryOptions): string {
+  const sources = opts.sources && opts.sources.length ? opts.sources : (["jira", "confluence"] as TwgSource[]);
+  const first = Math.max(1, Math.min(50, Math.trunc(opts.first ?? 10)));
+  const text = JSON.stringify(String(opts.text ?? ""));
+  const types = sources.map((s) => (s === "jira" ? "JiraIssue" : "ConfluencePage")).join(", ");
+  return "query ContextGuardTwg { search(query: " + text + ", first: " + first +
+    ", types: [" + types + "]) { nodes { id type title body } } }";
+}
+
+/** Fail-closed: converts raw graph response nodes to GraphNode[] and filters via annotate(). */
+export function filterGraphResponse(resp: unknown): { safe: GraphNode[]; annotations: TrustAnnotation[] } {
+  const raw = (resp as any)?.data?.search?.nodes;
+  if (!Array.isArray(raw)) return { safe: [], annotations: [] };
+  const nodes: GraphNode[] = raw.map((n: any) => ({
+    id: String(n?.id ?? "unknown"), type: String(n?.type ?? "unknown"),
+    text: typeof n?.body === "string" ? n.body : (typeof n?.title === "string" ? n.title : ""),
+  }));
+  return annotate(nodes);
+}
