@@ -1,0 +1,17 @@
+{
+  "name": "forge-contextguard",
+  "version": "0.1.0",
+  "description": "Deterministic prompt-injection and capability gate for Atlassian Forge, Rovo agents and MCP tools",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0"
+  }
+}
+
