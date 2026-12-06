@@ -1,5 +1,9 @@
 # forge-contextguard
 
+[![CI](https://github.com/xgbtxy/forge-contextguard/actions/workflows/ci.yml/badge.svg)](https://github.com/xgbtxy/forge-contextguard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](./LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D22-0f766e.svg)](./package.json)
+
 Deterministic, regex-free prompt-injection and capability gate for Atlassian Forge apps, Rovo agents and MCP tools.
 
 **Live sandbox (runs the real scanner in your browser): https://xgbtxy.github.io/forge-contextguard/**
@@ -51,5 +55,10 @@ npm run build:demo   # regenerates docs/engine.js from src/
 ## Scope and limits
 
 The gate is deterministic: it catches hidden characters and a fixed phrase list, not arbitrary natural-language attacks. See [SECURITY.md](SECURITY.md).
+
+## Support
+
+If this project helps your Forge / Rovo / MCP workflow, please consider starring the repo on GitHub.  
+More tools & notes: [xgbtxy.github.io](https://xgbtxy.github.io/) · MIT open-source (always free) — [Sponsor / Tip](https://xgbtxy.github.io/tip.html).
 
 MIT licensed.
